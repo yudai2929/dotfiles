@@ -8,7 +8,8 @@ lint: lint-lua lint-sh
 
 # Format Lua files with StyLua
 fmt-lua:
-	stylua .config/wezterm/
+	@stylua .config/wezterm/
+	@source ~/.zshrc
 
 # Format shell scripts with shfmt
 fmt-sh:

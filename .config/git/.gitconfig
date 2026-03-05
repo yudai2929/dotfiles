@@ -1,0 +1,25 @@
+; ~/.gitconfig.localにuserの設定を記載する
+; [user]
+; 	name = yudai2929
+; 	email = yudai201729@icloud.com
+[include]
+  path = ~/.gitconfig.local
+[core]
+	editor = code --wait
+	pager = delta
+  excludesfile = ~/.config/git/.gitignore
+  ignorecase = false
+[commit]
+	template = ~/.config/git/.gitmessage
+[pull]
+	rebase = false
+[color]
+	ui = auto
+[http]
+	postBuffer = 524288000
+[interactive]
+	diffFilter = delta --color-only
+[delta]
+	navigate = true
+[merge]
+	conflictStyle = zdiff3

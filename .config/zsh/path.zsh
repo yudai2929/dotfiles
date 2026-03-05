@@ -46,3 +46,9 @@ export PATH="/Applications/Rancher Desktop.app/Contents/Resources/resources/darw
 
 # Local bin
 export PATH="$HOME/.local/bin:$PATH"
+
+# XDG Config home
+export XDG_CONFIG_HOME="$HOME/.config"
+
+# Git Config Global
+export GIT_CONFIG_GLOBAL="$HOME/.config/git/.gitconfig"

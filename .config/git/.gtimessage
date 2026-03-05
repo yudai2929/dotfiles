@@ -1,0 +1,44 @@
+# ===== Format =====
+# :emoji: prefix(scope): commit body...
+# ===== Emoji Prefix =====
+# 🎉  :tada: Celebrate commit.
+# 👍  :+1: Improve feature.
+# ✨  :sparkles: new feature.
+# 🐛  :bug: Fixing a bug.
+# ♻️   :recycle: Refactoring code.
+# 🗑  :wastebasket: Removing code or files.
+# ⚡️  :zap: Improving performance.
+# 📝  :memo: Writing docs.
+# 💩  :poop: Writing bad code that needs to be improved.
+# 🚀  :rocket: Deploying stuff.
+# 🚿  :shower: Remove feature of unuse or unnecessary.
+# 👌  :ok_hand: Updating code due to code review changes.
+# 💚  :green_heart: Fixing CI Build.
+# 🌱  :seedling: Adding or updating seed files
+# 👕  :shirt: Fix lint or code style errors.
+# ✅  :white_check_mark: Updating tests.
+# 💄  :lipstick: Updating the UI and style files.
+# 🔀  :twisted_rightwards_arrows: Merging branches.
+# 🆙  :up: Upgrading dependencies.
+# 🚚  :truck: Moving or renaming files.
+# 🔒  :lock: Fixing security issues.
+# 👮  :cop: Improve about security.
+# ===== Message Prefix =====
+# feat:     new feature
+# fix:      bug fix
+# refactor: refactoring production code
+# pref:     improves performance
+# style:    formatting, missing semi colons; no production code change
+# docs:     changes to the documentation
+# test:     adding missing tests, refactoring tests; no production code change
+# chore:    updating grunt tasks etc; no production code change
+#  ===== The Seven Rules =====
+# 1. Separate subject from body with a blank line
+# 2. Limit the subject line to 50 characters
+# 3. Capitalize the subject line
+# 4. Do not end the subject line with a period
+# 5. Use the imperative mood in the subject line
+# 6. Wrap the body at 72 characters
+# 7. Use the body to explain what and why vs. how
+#
+# How to Write a Git Commit Message http://chris.beams.io/posts/git-commit/
