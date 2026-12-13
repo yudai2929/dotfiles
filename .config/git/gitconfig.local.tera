@@ -1,0 +1,6 @@
+{%- if vars.dotfiles_git_name | trim == "" or vars.dotfiles_git_email | trim == "" -%}
+{{ throw(message="Set a Git author name and email with mise vars prompt. Use NAME=VALUE to replace an empty answer.") }}
+{%- endif -%}
+[user]
+    name = {{ vars.dotfiles_git_name | json_encode }}
+    email = {{ vars.dotfiles_git_email | json_encode }}

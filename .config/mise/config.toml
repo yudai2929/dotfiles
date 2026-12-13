@@ -1,0 +1,76 @@
+[tools]
+"aqua:neovim/neovim" = "latest"
+codex = "latest"
+delta = "latest"
+gh = "latest"
+jq = "latest"
+lazygit = "latest"
+starship = "latest"
+
+[settings.dotfiles]
+root = "~/dotfiles"
+
+[dotfiles]
+"~/.zprofile/homebrew-path" = { line = 'export PATH="/opt/homebrew/bin:$PATH"', position = "prepend" }
+"~/.zshrc/local-bin" = { line = 'export PATH="$HOME/.local/bin:$PATH"', position = "prepend" }
+"~/.zshrc/completion" = { block = 'source "$HOME/.local/share/zsh/plugins/zsh-autocomplete/zsh-autocomplete.plugin.zsh"' }
+"~/.zshrc/starship" = { block = 'eval "$(mise exec -- starship init zsh)"' }
+"~/.config/git" = {}
+"~/.config/lazygit" = {}
+"~/.config/nvim" = {}
+"~/.config/starship.toml" = {}
+"~/.config/mise/config.toml" = {}
+"~/.config/mise/mise.lock" = {}
+"~/.gitconfig.local" = { source = "~/dotfiles/.config/git/gitconfig.local.tera", mode = "template", create_if_missing = true }
+
+[vars.dotfiles_git_name]
+prompt = "Git author name"
+default = ""
+
+[vars.dotfiles_git_email]
+prompt = "Git author email"
+default = ""
+
+[bootstrap.packages]
+"brew:git" = "latest"
+"brew-cask:chatgpt" = { version = "latest", adopt = true }
+"brew-cask:rex-app" = "latest"
+
+[bootstrap.repos]
+"~/.local/share/zsh/plugins/zsh-autocomplete" = { url = "https://github.com/marlonrichert/zsh-autocomplete.git", ref = "26.08.04" }
+
+[bootstrap.mise_shell_activate]
+zshrc = "activate"
+
+[bootstrap.settings.macos.defaults.NSGlobalDomain]
+# Switch between ABC and Japanese with Caps Lock.
+TISRomanSwitchState = 1
+
+InitialKeyRepeat = 15.0
+KeyRepeat = 2.0
+ApplePressAndHoldEnabled = "0"
+
+"com.apple.scrollwheel.scaling" = 1.7
+"com.apple.trackpad.scrolling" = 1.0
+
+[bootstrap.settings.macos.defaults."com.apple.HIToolbox"]
+AppleCapsLockPressAndHoldToggleOff = false
+AppleEnabledInputSources = [
+    { InputSourceKind = "Keyboard Layout", "KeyboardLayout ID" = 252, "KeyboardLayout Name" = "ABC" },
+    { InputSourceKind = "Input Mode", "Bundle ID" = "com.apple.inputmethod.Kotoeri.RomajiTyping", "Input Mode" = "com.apple.inputmethod.Japanese" },
+    { InputSourceKind = "Keyboard Input Method", "Bundle ID" = "com.apple.inputmethod.Kotoeri.RomajiTyping" },
+    { InputSourceKind = "Non Keyboard Input Method", "Bundle ID" = "com.apple.CharacterPaletteIM" },
+    { InputSourceKind = "Non Keyboard Input Method", "Bundle ID" = "com.apple.50onPaletteIM" },
+    { InputSourceKind = "Non Keyboard Input Method", "Bundle ID" = "com.apple.PressAndHold" },
+    { InputSourceKind = "Input Mode", "Bundle ID" = "com.apple.inputmethod.Kotoeri.RomajiTyping", "Input Mode" = "com.apple.inputmethod.Roman" },
+    { InputSourceKind = "Non Keyboard Input Method", "Bundle ID" = "com.apple.inputmethod.ironwood" },
+]
+
+[bootstrap.settings.macos.defaults."com.apple.dock"]
+autohide = true
+orientation = "left"
+tilesize = 52.0
+magnification = true
+largesize = 74.0
+show-recents = true
+mineffect = "scale"
