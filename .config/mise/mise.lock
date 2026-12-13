@@ -1,0 +1,66 @@
+# Tool versions and artifact checksums for macos-arm64.
+
+lockfile_version = 5
+
+[[tools."aqua:neovim/neovim"]]
+version = "0.13.0"
+backend = "aqua:neovim/neovim"
+specifiers = ["latest"]
+
+[tools."aqua:neovim/neovim"."platforms.macos-arm64"]
+checksum = "sha256:e7370c530d093f0e3091fb49a0251f541bfa2dcadc09f39acc78521e0f011c47"
+url = "https://github.com/neovim/neovim/releases/download/v0.13.0/nvim-macos-arm64.tar.gz"
+
+[[tools.codex]]
+version = "0.177.3"
+backend = "aqua:openai/codex"
+specifiers = ["latest"]
+
+[tools.codex."platforms.macos-arm64"]
+checksum = "sha256:5cd7fc4752b7f9043fcbbf006ebe3bc733c7171ee5cdbf116fd43df1949b9736"
+url = "https://github.com/openai/codex/releases/download/rust-v0.177.3/codex-package-aarch64-apple-darwin.tar.gz"
+
+[[tools.delta]]
+version = "0.23.0"
+backend = "aqua:dandavison/delta"
+specifiers = ["latest"]
+
+[tools.delta."platforms.macos-arm64"]
+checksum = "sha256:59d7c09bf77d0e7c16de6a763401192a0fb21d72f76d037caa75493fbbfa751e"
+url = "https://github.com/dandavison/delta/releases/download/0.23.0/delta-0.23.0-aarch64-apple-darwin.tar.gz"
+
+[[tools.gh]]
+version = "2.107.0"
+backend = "aqua:cli/cli"
+specifiers = ["latest"]
+
+[tools.gh."platforms.macos-arm64"]
+checksum = "sha256:91e143fc21df77ec3130b7e68711f71075dd6aae330296f25fc8819a2f574fbe"
+url = "https://github.com/cli/cli/releases/download/v2.107.0/gh_2.107.0_macOS_arm64.zip"
+
+[[tools.jq]]
+version = "1.8.2"
+backend = "aqua:jqlang/jq"
+specifiers = ["latest"]
+
+[tools.jq."platforms.macos-arm64"]
+checksum = "sha256:2d75340ba57a4b4b4c8708a21c2dc8e958a48aaa8bba13b27f77f6e4c0eca07e"
+url = "https://github.com/jqlang/jq/releases/download/jq-1.8.2/jq-macos-arm64"
+
+[[tools.lazygit]]
+version = "0.67.0"
+backend = "aqua:jesseduffield/lazygit"
+specifiers = ["latest"]
+
+[tools.lazygit."platforms.macos-arm64"]
+checksum = "sha256:aa022063125f758ba32acde9f983d86cf61ed29251bc591e15c663ff9db97f08"
+url = "https://github.com/jesseduffield/lazygit/releases/download/v0.67.0/lazygit_0.67.0_darwin_arm64.tar.gz"
+
+[[tools.starship]]
+version = "1.28.0"
+backend = "aqua:starship/starship"
+specifiers = ["latest"]
+
+[tools.starship."platforms.macos-arm64"]
+checksum = "sha256:216b41285a4e07ba8029ecc3e084f7c695186c274f4ae157d8787de25d93498e"
+url = "https://github.com/starship/starship/releases/download/v1.28.0/starship-aarch64-apple-darwin.tar.gz"

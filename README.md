@@ -1,22 +1,37 @@
 # dotfiles
 
-Personal dotfiles managed with symbolic links.
-
 ## Setup
 
-```bash
-git clone <repository-url> ~/dotfiles
-cd ~/dotfiles
-./.bin/symlink.sh
+### First run
+
+```sh
+cd "$HOME/dotfiles"
+curl -fsSL https://mise.run | sh
+export PATH="$HOME/.local/bin:$PATH"
+mise trust
+mise bootstrap --locked --prompt-vars
 ```
 
-## What it does
+Bootstrap prompts for the Git author name and email and creates `~/.gitconfig.local` if it is missing. Edit that file to change your Git identity later.
 
-Creates symbolic links from `~/dotfiles` to your home directory:
+### Reapply
 
-- `~/.zshrc` → `~/dotfiles/.zshrc`
-- `~/.config/wezterm/` → `~/dotfiles/.config/wezterm/`
-- `~/.config/zsh/` → `~/dotfiles/.config/zsh/`
-- `~/.config/starship.toml` → `~/dotfiles/.config/starship.toml`
+Run from your home directory.
 
-Any changes to files in `~/dotfiles/` are immediately reflected.
+```sh
+mise bootstrap --locked
+```
+
+## Update lockfile
+
+```sh
+mise lock --global --bump
+```
+
+## Formatting and linting
+
+```sh
+mise run fmt
+mise run lint
+mise run lint:workflows
+```

@@ -1,16 +1,15 @@
 ; ~/.gitconfig.localにuserの設定を記載する
-; [user]
-; 	name = yudai2929
-; 	email = yudai201729@icloud.com
 [include]
   path = ~/.gitconfig.local
+[init]
+	defaultBranch = main
 [core]
 	editor = code --wait
 	pager = delta
   excludesfile = ~/.config/git/.gitignore
   ignorecase = false
 [commit]
-	template = ~/.config/git/.gitmessage
+	template = ~/.config/git/.gtimessage
 [pull]
 	rebase = false
 [color]
