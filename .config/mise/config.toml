@@ -18,6 +18,7 @@ root = "~/dotfiles"
 "~/.config/git" = {}
 "~/.config/lazygit" = {}
 "~/.config/nvim" = {}
+"~/.config/rex" = {}
 "~/.config/starship.toml" = {}
 "~/.config/mise/config.toml" = {}
 "~/.config/mise/mise.lock" = {}
