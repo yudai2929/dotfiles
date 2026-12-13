@@ -28,9 +28,10 @@ mise bootstrap --locked
 mise lock --global --bump
 ```
 
-## Formatting
+## Formatting and linting
 
 ```sh
 mise run fmt
 mise run lint
+mise run lint:workflows
 ```

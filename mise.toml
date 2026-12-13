@@ -9,3 +9,8 @@ description = "Check Lua formatting"
 alias = "check"
 tools.stylua = "2.3.1"
 run = "stylua --check --indent-type Spaces --indent-width 2 --column-width 120 .config/nvim/init.lua"
+
+[tasks."lint:workflows"]
+description = "Lint GitHub Actions workflows"
+tools.actionlint = "1.7.12"
+run = "actionlint"
