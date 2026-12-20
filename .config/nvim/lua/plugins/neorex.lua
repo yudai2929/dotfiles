@@ -12,10 +12,11 @@ return {
           presets = { command_palette = false },
           views = {
             cmdline = {
-              -- Keep the command line inside the Neovim pane in Rex.
-              relative = "win",
-              position = { row = "10%", col = 0 },
-              size = { width = "100%", height = 1 },
+              -- Put the command line in a Rex float over the right Neovim pane.
+              relative = "editor",
+              anchor = "NE",
+              position = { row = "10%", col = "200%" },
+              size = { width = "50%", height = 1 },
             },
             mini = {
               position = { row = -4, col = "96%" },
