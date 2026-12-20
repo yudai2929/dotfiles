@@ -3,9 +3,17 @@
 codex = "latest"
 delta = "latest"
 gh = "latest"
+hunk = "latest"
 jq = "latest"
 lazygit = "latest"
+node = "latest"
+ripgrep = "latest"
 starship = "latest"
+tree-sitter = "0.26"
+
+[settings.rust]
+cargo_home = "~/.local/share/mise/cargo"
+rustup_home = "~/.local/share/mise/rustup"
 
 [settings.dotfiles]
 root = "~/dotfiles"
@@ -14,8 +22,10 @@ root = "~/dotfiles"
 "~/.zprofile/homebrew-path" = { line = 'export PATH="/opt/homebrew/bin:$PATH"', position = "prepend" }
 "~/.zshrc/local-bin" = { line = 'export PATH="$HOME/.local/bin:$PATH"', position = "prepend" }
 "~/.zshrc/completion" = { block = 'source "$HOME/.local/share/zsh/plugins/zsh-autocomplete/zsh-autocomplete.plugin.zsh"' }
-"~/.zshrc/starship" = { block = 'eval "$(mise exec -- starship init zsh)"' }
+"~/.zshrc/activate" = { block = 'eval "$(mise activate zsh)"' }
+"~/.zshrc/starship" = { block = 'eval "$(starship init zsh)"' }
 "~/.config/git" = {}
+"~/.config/hunk/config.toml" = {}
 "~/.config/lazygit" = {}
 "~/.config/nvim" = {}
 "~/.config/rex" = {}
@@ -39,9 +49,6 @@ default = ""
 
 [bootstrap.repos]
 "~/.local/share/zsh/plugins/zsh-autocomplete" = { url = "https://github.com/marlonrichert/zsh-autocomplete.git", ref = "26.08.04" }
-
-[bootstrap.mise_shell_activate]
-zshrc = "activate"
 
 [bootstrap.settings.macos.defaults.NSGlobalDomain]
 # Switch between ABC and Japanese with Caps Lock.

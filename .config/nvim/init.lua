@@ -1,1 +1,1 @@
--- Use Neovim's default settings.
+require("config.lazy")
