@@ -4,11 +4,6 @@ return {
     opts = { colorscheme = vim.g.neorex and "neorex" or nil },
   },
   {
-    "saghen/blink.cmp",
-    -- Use Neovim's command completion so hiding Blink's menu cannot shrink the Rex float.
-    opts = vim.g.neorex and { cmdline = { enabled = false } } or nil,
-  },
-  {
     "folke/noice.nvim",
     opts = vim.g.neorex
         and {
@@ -17,12 +12,12 @@ return {
           presets = { command_palette = false },
           views = {
             cmdline_popup = {
-              -- Inset the Rex float from the edges of the right Neovim pane.
+              -- NUI applies position percentages to the space left after sizing.
               relative = "editor",
-              anchor = "NE",
-              position = { row = "10%", col = "194%" },
-              -- Leave room for the Rex header with a single command grid.
-              size = { width = "40%", height = 5 },
+              anchor = "NW",
+              position = { row = "10%", col = "91.67%" },
+              -- Keep the prompt clear of the Rex header after Blink's menu closes.
+              size = { width = "40%", height = 7 },
               border = { style = "none", padding = { 0, 0 } },
               scrollbar = false,
             },
