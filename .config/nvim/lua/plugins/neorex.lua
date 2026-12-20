@@ -7,16 +7,17 @@ return {
     "folke/noice.nvim",
     opts = vim.g.neorex
         and {
-          cmdline = { view = "cmdline" },
+          cmdline = { view = "cmdline_popup" },
           popupmenu = { enabled = false },
           presets = { command_palette = false },
           views = {
-            cmdline = {
+            cmdline_popup = {
               -- Put the command line in a Rex float over the right Neovim pane.
               relative = "editor",
               anchor = "NE",
               position = { row = "10%", col = "200%" },
-              size = { width = "50%", height = 1 },
+              size = { width = "50%", height = 3 },
+              border = { style = "none", padding = { 1, 1 } },
             },
             mini = {
               position = { row = -4, col = "96%" },
