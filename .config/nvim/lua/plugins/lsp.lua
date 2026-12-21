@@ -18,6 +18,17 @@ local function with_project_tools(server, args, runtime)
   end
 end
 
+local mason_versions = {
+  bashls = "5.8.1",
+  gopls = "v0.25.0",
+  lua_ls = "3.19.2",
+  pyright = "1.1.414",
+  rust_analyzer = "2026-12-07",
+  terraformls = "v0.39.1",
+  vtsls = "0.3.0",
+  yamlls = "2.0.0",
+}
+
 return {
   {
     "neovim/nvim-lspconfig",
@@ -60,5 +71,23 @@ return {
         yamlls = { cmd = with_project_tools("yaml-language-server", { "--stdio" }, "node@24") },
       },
     },
+  },
+  {
+    "neovim/nvim-lspconfig",
+    opts = function(_, opts)
+      -- Prevent LazyVim from adding unversioned installs for these servers.
+      for server in pairs(mason_versions) do
+        opts.servers[server].mason = false
+      end
+    end,
+  },
+  {
+    "mason-org/mason-lspconfig.nvim",
+    opts = function(_, opts)
+      opts.ensure_installed = opts.ensure_installed or {}
+      for _, server in ipairs(vim.fn.sort(vim.tbl_keys(mason_versions))) do
+        table.insert(opts.ensure_installed, server .. "@" .. mason_versions[server])
+      end
+    end,
   },
 }

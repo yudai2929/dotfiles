@@ -1,5 +1,3 @@
-rex.bind("cmd+e", "nvim")
-
 local terminal = "com.superlogical.terminal"
 
 local function send_nvim_shortcut(ctx, key, shift)

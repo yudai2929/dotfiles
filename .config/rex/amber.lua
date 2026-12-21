@@ -1,6 +1,17 @@
 local home = os.getenv("HOME")
 local config_dir = (os.getenv("XDG_CONFIG_HOME") or (home .. "/.config")) .. "/rex"
-local amber = dofile(home .. "/.local/share/rex/amber/amber.lua")
+local amber_path = home .. "/.local/share/rex/amber/amber.lua"
+local load_amber, err = loadfile(amber_path)
+if not load_amber then
+  local exists = assert(rex.exec({ "test", "-e", amber_path }))
+  if exists.code == 1 then
+    rex.log("warn", "Amber is not installed at " .. amber_path .. "; NeoRex (Cmd+E) is unavailable. See README.md.")
+    return
+  end
+  error(err)
+end
+
+local amber = load_amber()
 
 amber.setup({
   plugins = {
@@ -32,3 +43,5 @@ amber.setup({
     },
   },
 })
+
+rex.bind("cmd+e", "nvim")
