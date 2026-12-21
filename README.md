@@ -9,7 +9,7 @@ cd "$HOME/dotfiles"
 curl -fsSL https://mise.run | sh
 export PATH="$HOME/.local/bin:$PATH"
 mise trust
-mise bootstrap --locked --prompt-vars
+MISE_CONFIG_DIR="$PWD/.config/mise" mise bootstrap --locked --prompt-vars
 ```
 
 Bootstrap prompts for the Git author name and email and creates `~/.gitconfig.local` if it is missing. Edit that file to change your Git identity later.

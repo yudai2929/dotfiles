@@ -3,9 +3,17 @@
 codex = "latest"
 delta = "latest"
 gh = "latest"
+hunk = "latest"
 jq = "latest"
 lazygit = "latest"
+node = "latest"
+ripgrep = "latest"
 starship = "latest"
+tree-sitter = "0.26"
+
+[settings.rust]
+cargo_home = "~/.local/share/mise/cargo"
+rustup_home = "~/.local/share/mise/rustup"
 
 [settings.dotfiles]
 root = "~/dotfiles"
@@ -14,8 +22,10 @@ root = "~/dotfiles"
 "~/.zprofile/homebrew-path" = { line = 'export PATH="/opt/homebrew/bin:$PATH"', position = "prepend" }
 "~/.zshrc/local-bin" = { line = 'export PATH="$HOME/.local/bin:$PATH"', position = "prepend" }
 "~/.zshrc/completion" = { block = 'source "$HOME/.local/share/zsh/plugins/zsh-autocomplete/zsh-autocomplete.plugin.zsh"' }
-"~/.zshrc/starship" = { block = 'eval "$(mise exec -- starship init zsh)"' }
+"~/.zshrc/activate" = { block = 'eval "$(mise activate zsh)"' }
+"~/.zshrc/starship" = { block = 'eval "$(starship init zsh)"' }
 "~/.config/git" = {}
+"~/.config/hunk/config.toml" = {}
 "~/.config/lazygit" = {}
 "~/.config/nvim" = {}
 "~/.config/rex" = {}
@@ -35,13 +45,17 @@ default = ""
 [bootstrap.packages]
 "brew:git" = "latest"
 "brew-cask:chatgpt" = { version = "latest", adopt = true }
-"brew-cask:rex-app" = "latest"
+
+[bootstrap.packages."macos-app:rex-arm64"]
+version = "1.0.1"
+url = "https://blob.superlogical.com/public/rex-app/stable-arm64/Rex-{{version}}-2429.dmg"
+sha256 = "cc238bab7283b756937d3af2b960f61fd894b4ac36c20d9b585e3a0cc0c07f05"
+artifact = "Rex.app"
+os = "macos/arm64"
+adopt = true
 
 [bootstrap.repos]
-"~/.local/share/zsh/plugins/zsh-autocomplete" = { url = "https://github.com/marlonrichert/zsh-autocomplete.git", ref = "26.08.04" }
-
-[bootstrap.mise_shell_activate]
-zshrc = "activate"
+"~/.local/share/zsh/plugins/zsh-autocomplete" = { url = "https://github.com/marlonrichert/zsh-autocomplete.git", ref = "52ce8176d280d58a4a2af6a829d2266fffae568c" } # 26.08.04
 
 [bootstrap.settings.macos.defaults.NSGlobalDomain]
 # Switch between ABC and Japanese with Caps Lock.

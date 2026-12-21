@@ -1,0 +1,14 @@
+#!/bin/sh
+set -eu
+
+# Hunk recognizes the nvim basename and forwards the selected line as +LINE.
+block=${REX_BLOCK:?Open Hunk inside a Rex terminal pane}
+PATH="$HOME/.local/bin:$PATH"
+export PATH
+rex_bin=$(command -v rex)
+mise_bin=$(command -v mise)
+editor=$(command -v neorex)
+
+exec "$rex_bin" --autostart=false split -s "$block" -b "$block" \
+    --split=right --shell=none --cwd "$PWD" --env "PATH=$PATH" -- \
+    "$mise_bin" exec aqua:neovim/neovim -- "$editor" "$@"

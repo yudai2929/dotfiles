@@ -1,0 +1,9 @@
+{
+  "format": 1,
+  "plugins": {
+    "nwiizo/rex-nvim": {
+      "built": "a34f89c2170d4adf88bc8a93f0a4104a3cd23381",
+      "commit": "a34f89c2170d4adf88bc8a93f0a4104a3cd23381"
+    }
+  }
+}

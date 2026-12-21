@@ -1,0 +1,50 @@
+name: Codex Rex integration
+
+on:
+  pull_request:
+    branches: [main]
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+permissions:
+  contents: read
+
+jobs:
+  macos:
+    name: Go, Swift, and installer checks
+    runs-on: macos-26
+    timeout-minutes: 15
+    defaults:
+      run:
+        working-directory: tools/codex-rex
+    env:
+      MISE_TRUSTED_CONFIG_PATHS: ${{ github.workspace }}
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up mise
+        uses: jdx/mise-action@138657d3802327733c2c415677eb495ff96a46ca # v5.6.0
+        with:
+          version: "2026.12.6"
+          install: false
+          cache: false
+          env: false
+
+      - name: Run Go tests and vet
+        run: |
+          mise install --locked go
+          mise exec -- go test -mod=readonly ./...
+          mise exec -- go vet -mod=readonly ./...
+
+      - name: Type check Swift receiver
+        run: swiftc -typecheck Receiver.swift
+
+      - name: Lint installer
+        run: |
+          brew install shellcheck
+          shellcheck install.sh
